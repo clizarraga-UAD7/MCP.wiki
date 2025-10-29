@@ -139,6 +139,7 @@ The File System MCP Server provides secure file operations with configurable acc
    "Navigate through my project directories and locate all R scripts, Python notebooks, and associated output
     files from the land-use-change analysis. Generate a workflow diagram showing data dependencies between
     scripts and identify any missing intermediate files that would prevent reproduction of the analysis."
+```
 
 ### B. PostgreSQL/SQLite MCP Server (with PostGIS)
 **Purpose:** Query and manage spatial databases containing environmental observations, monitoring station data, and ecological survey results.
