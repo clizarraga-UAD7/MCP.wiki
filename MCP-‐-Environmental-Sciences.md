@@ -88,11 +88,11 @@ These MCP servers enable researchers to:
 * Access domain-specific computational tools through natural language interfaces
 * Bridge data management, statistical analysis, and GIS operations in unified workflows
 
-### Five Essential MCP Servers for Environmental Sciences Research
+## Five Essential MCP Servers for Environmental Sciences Research
 
-A. **File System MCP Server**
+### A. **File System MCP Server**
 **Purpose:** Secure access to research data files, enabling analysis of field data, remote sensing imagery, and experimental results.
-The File System MCP Server provides secure file operations with configurable access controls for reading, writing, and manipulating local files [Apidog](https://apidog.com/blog/top-10-mcp-servers/)[Model Context Protocol](https://modelcontextprotocol.io/examples).
+The File System MCP Server provides secure file operations with configurable access controls for reading, writing, and manipulating local files ([Apidog](https://apidog.com/blog/top-10-mcp-servers/), [Model Context Protocol](https://modelcontextprotocol.io/examples)).
 
 **Installation:**
 
@@ -104,29 +104,57 @@ The File System MCP Server provides secure file operations with configurable acc
 1. **Field Data Organization**:
 ```
    "I have 50 CSV files from soil sampling campaigns collected across different field sites in 2024. 
-    Each file contains columns for site_id, latitude, longitude, soil_pH, organic_matter_percent, and sampling_date. 
-    Please analyze the directory structure, identify all CSV files, and create a consolidated dataset that aggregates 
-    soil pH measurements by geographic region. Export the results as a summary report."
+    Each file contains columns for site_id, latitude, longitude, soil_pH, organic_matter_percent, 
+    and sampling_date. Please analyze the directory structure, identify all CSV files, and create 
+    a consolidated dataset that aggregates soil pH measurements by geographic region. 
+    Export the results as a summary report."
 ```
 
 2. **Climate Data Processing**:
 ```
-   "Examine the climate_data directory containing NetCDF files with daily temperature and precipitation measurements from 2000-2024. Extract monthly averages for temperature and total monthly precipitation, then identify any temporal trends or anomalies that exceed 2 standard deviations from the historical mean. Generate visualization specifications for these trends."
+   "Examine the climate_data directory containing NetCDF files with daily temperature and precipitation 
+    measurements from 2000-2024. Extract monthly averages for temperature and total monthly precipitation, 
+    then identify any temporal trends or anomalies that exceed 2 standard deviations from the historical mean. 
+    Generate visualization specifications for these trends."
 ```
 
 3. **Species Distribution Data Management**:
 ```
-   "Review the biodiversity_surveys folder containing Excel files from quarterly field surveys. Each file has sheets for 'species_observed', 'habitat_conditions', and 'environmental_variables'. Create a unified database structure recommendation and identify which files have incomplete metadata or missing georeferencing information."
+   "Review the biodiversity_surveys folder containing Excel files from quarterly field surveys. Each file has
+    sheets for 'species_observed', 'habitat_conditions', and 'environmental_variables'. Create a unified 
+    database structure recommendation and identify which files have incomplete metadata or missing
+    georeferencing information."
 ```
 
 4. **Remote Sensing Image Catalog**:
 ```
-   "Scan the satellite_imagery directory and create an inventory of all GeoTIFF files, extracting metadata including acquisition date, spatial resolution, coordinate reference system, and spectral bands. Organize this information into a searchable catalog and flag any images with cloud cover exceeding 20% based on filename conventions."
+   "Scan the satellite_imagery directory and create an inventory of all GeoTIFF files, extracting metadata 
+    including acquisition date, spatial resolution, coordinate reference system, and spectral bands. 
+    Organize this information into a searchable catalog and flag any images with cloud cover exceeding 20%
+    based on filename conventions."
 ```
 
 5. **Research Output Documentation**:
 ```
-   "Navigate through my project directories and locate all R scripts, Python notebooks, and associated output files from the land-use-change analysis. Generate a workflow diagram showing data dependencies between scripts and identify any missing intermediate files that would prevent reproduction of the analysis."
+   "Navigate through my project directories and locate all R scripts, Python notebooks, and associated output
+    files from the land-use-change analysis. Generate a workflow diagram showing data dependencies between
+    scripts and identify any missing intermediate files that would prevent reproduction of the analysis."
+
+### B. PostgreSQL/SQLite MCP Server (with PostGIS)
+**Purpose:** Query and manage spatial databases containing environmental observations, monitoring station data, and ecological survey results.
+
+PostgreSQL MCP servers provide direct database integration with PostGIS spatial extension support, enabling SQL query execution and database schema inspection ([PulseMCP](https://www.pulsemcp.com/servers/modelcontextprotocol-postgres)).
+
+**Installation:**
+
+
+
+***
+
+Created: 10/29/2025. C. Lizárraga <br>
+Updated: 10/29/2025. C. Lizárraga 
+
+ 
 
 
 
