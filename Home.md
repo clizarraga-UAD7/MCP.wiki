@@ -1,3 +1,11 @@
+# Model Context Protocol 
+
+<img src="https://images.unsplash.com/photo-1568952433726-3896e3881c65?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" width=900>
+
+(Image credit: [Robynne O](https://unsplash.com/@roborobs). Unsplash.com)
+
+***
+
 ## What is the Model Context Protocol (MCP)?
 
 The Model Context Protocol (MCP) is an open standard introduced by [[Anthropic](https://www.anthropic.com/news/model-context-protocol)](https://www.anthropic.com/news/model-context-protocol) in November 2024. It connects AI assistants to systems where data lives—including content repositories, business tools, and development environments—helping frontier models produce better, more relevant responses.
@@ -84,5 +92,10 @@ MCP provides a standardized way to connect LLMs with the context they need—whe
 
 Created: 10/29/2025. C. Lizárraga <br>
 Updated: 10/29/2025. C. Lizárraga
+
+<img src="https://github.com/clizarraga-UAD7/MCP/blob/main/images/CC-by-nc-sa.png" width=150>
+
+<a href="https://responsibleai.arizona.edu/">Arizona Institute for AI and Society, University of Arizona</a>
+
 
 
