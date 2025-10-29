@@ -118,9 +118,5 @@ MCP provides a standardized way to connect LLMs with the context they need—whe
 Created: 10/29/2025. C. Lizárraga <br>
 Updated: 10/29/2025. C. Lizárraga
 
-<img src="https://github.com/clizarraga-UAD7/MCP/blob/main/images/CC-by-nc-sa.png" width=150>
-
-<a href="https://responsibleai.arizona.edu/">Arizona Institute for AI and Society, University of Arizona</a>
-
 
 
