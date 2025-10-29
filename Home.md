@@ -8,11 +8,11 @@
 
 ## What is the Model Context Protocol (MCP)?
 
-The Model Context Protocol (MCP) is an open standard introduced by [[Anthropic](https://www.anthropic.com/news/model-context-protocol)](https://www.anthropic.com/news/model-context-protocol) in November 2024. It connects AI assistants to systems where data lives—including content repositories, business tools, and development environments—helping frontier models produce better, more relevant responses.
+The Model Context Protocol (MCP) is an open standard introduced by [Anthropic](https://www.anthropic.com/news/model-context-protocol) in November 2024. It connects AI assistants to systems where data lives—including content repositories, business tools, and development environments—helping frontier models produce better, more relevant responses.
 
 ### Technical Architecture
 
-MCP uses a client-server architecture. AI applications use an MCP client to connect to MCP servers that front data sources or tools. All communication follows the JSON-RPC 2.0 specification [[Wikipedia](https://en.wikipedia.org/wiki/Model_Context_Protocol)](https://en.wikipedia.org/wiki/Model_Context_Protocol). The protocol defines three core primitives that servers expose to clients:
+MCP uses a client-server architecture. AI applications use an MCP client to connect to MCP servers that front data sources or tools. All communication follows the JSON-RPC 2.0 specification [Wikipedia](https://en.wikipedia.org/wiki/Model_Context_Protocol). The protocol defines three core primitives that servers expose to clients:
 
 1. **Resources**: File-like structured data that LLMs can access (API responses, documents, datasets)
 2. **Tools**: Executable functions that perform actions (database queries, file operations, API calls)
@@ -20,13 +20,13 @@ MCP uses a client-server architecture. AI applications use an MCP client to conn
 
 ### The Integration Challenge
 
-Before MCP, every new data source required its own custom implementation. This created an "N×M" problem—developers had to build separate connectors for each combination of AI model and data source, making truly connected systems difficult to scale [[Anthropic](https://www.anthropic.com/news/model-context-protocol)](https://www.anthropic.com/news/model-context-protocol). MCP solves this by providing a universal protocol that replaces fragmented integrations with a single standard.
+Before MCP, every new data source required its own custom implementation. This created an "N×M" problem—developers had to build separate connectors for each combination of AI model and data source, making truly connected systems difficult to scale [Anthropic](https://www.anthropic.com/news/model-context-protocol). MCP solves this by providing a universal protocol that replaces fragmented integrations with a single standard.
 
 ## How MCP Connectors Improve Large Language Models
 
 ### Enhanced Contextual Awareness
 
-Large language models are powerful, but their knowledge is limited to their training data [[Firemcp](https://www.firemcp.com/documentation)](https://www.firemcp.com/documentation). MCP servers overcome this by enabling LLMs to:
+Large language models are powerful, but their knowledge is limited to their training data [Firemcp](https://www.firemcp.com/documentation). MCP servers overcome this by enabling LLMs to:
 
 - **Access Real-Time Data**: Query live databases, file systems, and APIs instead of relying on static training data
 - **Maintain Contextual Memory**: Preserve information across sessions and tool interactions
@@ -42,7 +42,7 @@ MCP connections ground LLM responses in verified, real-world data rather than pa
 
 ### Workflow Integration
 
-MCP provides a standardized way to connect LLMs with the context they need—whether you're building an AI-powered IDE, enhancing a chat interface, or creating custom AI workflows [[InfoQ](https://www.infoq.com/news/2024/12/anthropic-model-context-protocol/)](https://www.infoq.com/news/2024/12/anthropic-model-context-protocol/). This standardization lets researchers integrate AI assistance directly into existing analytical pipelines without extensive custom development.
+MCP provides a standardized way to connect LLMs with the context they need—whether you're building an AI-powered IDE, enhancing a chat interface, or creating custom AI workflows [InfoQ](https://www.infoq.com/news/2024/12/anthropic-model-context-protocol/). This standardization lets researchers integrate AI assistance directly into existing analytical pipelines without extensive custom development.
 
 ## Scientific Tasks Enhanced by MCP Applications
 
