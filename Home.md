@@ -20,6 +20,8 @@ MCP uses a client-server architecture. AI applications use an MCP client to conn
 
 <img src="https://miro.medium.com/v2/resize:fit:640/format:webp/1*YKmA4Rh3jbs_BosSGVIDNw.gif" width=400>
 
+(Image credit: [Mridul Varshney](https://medium.com/@mridulv204/the-mcp-protocol-mcp-server-a-beginners-guide-7e32b372cd6f). Medium)
+
 ### The Integration Challenge
 
 Before MCP, every new data source required its own custom implementation. This created an "N×M" problem—developers had to build separate connectors for each combination of AI model and data source, making truly connected systems difficult to scale ([Anthropic](https://www.anthropic.com/news/model-context-protocol)). MCP solves this by providing a universal protocol that replaces fragmented integrations with a single standard.
