@@ -94,23 +94,23 @@ MCP provides a standardized way to connect LLMs with the context they need—whe
 
 ### Official Documentation
 
-* Anthropic. (2024). "Introducing the Model Context Protocol." Anthropic News. Available at: https://www.anthropic.com/news/model-context-protocol
-* Model Context Protocol Specification. Official technical documentation. Available at: https://spec.modelcontextprotocol.io/
-* Anthropic. (2024). "Model Context Protocol Documentation." Claude Documentation. Available at: https://docs.claude.com/en/docs/mcp
+* Anthropic. (2024). "Introducing the Model Context Protocol." Anthropic News (Available at: https://www.anthropic.com/news/model-context-protocol).
+* Model Context Protocol Specification. Official technical documentation (Available at: https://spec.modelcontextprotocol.io/).
+* Anthropic. (2024). "Model Context Protocol Documentation." Claude Documentation (Available at: https://docs.claude.com/en/docs/mcp).
 
 ### Technical Implementation
 
-* Anthropic GitHub Repository. Model Context Protocol SDKs and reference implementations. Available at: https://github.com/modelcontextprotocol/
+* Anthropic GitHub Repository. Model Context Protocol SDKs and reference implementations (Available at: https://github.com/modelcontextprotocol/).
 
 ### Academic and Industry Analysis
 
-* InfoQ. (2024). "Anthropic Publishes Model Context Protocol Specification for LLM App Integration." InfoQ Software Development News. Available at: https://www.infoq.com/news/2024/12/anthropic-model-context-protocol/
-* Wikipedia. (2024-2025). "Model Context Protocol." Wikipedia, The Free Encyclopedia. Available at: https://en.wikipedia.org/wiki/Model_Context_Protocol
+* InfoQ. (2024). "Anthropic Publishes Model Context Protocol Specification for LLM App Integration." InfoQ Software Development News (Available at: https://www.infoq.com/news/2024/12/anthropic-model-context-protocol/)
+* Wikipedia. (2024-2025). "Model Context Protocol." Wikipedia, The Free Encyclopedia (Available at: https://en.wikipedia.org/wiki/Model_Context_Protocol).
 
 ### Practical Guides
 
-* DigitalOcean. (2025). "MCP Server in Python — Everything I Wish I'd Known on Day One." DigitalOcean Community Tutorials. Available at: https://www.digitalocean.com/community/tutorials/mcp-server-python
-* LogRocket. (2025). "Understanding Anthropic's Model Context Protocol (MCP)." LogRocket Blog. Available at: https://blog.logrocket.com/understanding-anthropic-model-context-protocol-mcp/
+* DigitalOcean. (2025). "MCP Server in Python — Everything I Wish I'd Known on Day One." DigitalOcean Community Tutorials (Available at: https://www.digitalocean.com/community/tutorials/mcp-server-python).
+* LogRocket. (2025). "Understanding Anthropic's Model Context Protocol (MCP)." LogRocket Blog (Available at: https://blog.logrocket.com/understanding-anthropic-model-context-protocol-mcp/).
 
 
 ***
