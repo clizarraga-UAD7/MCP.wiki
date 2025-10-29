@@ -96,14 +96,17 @@ The File System MCP Server provides secure file operations with configurable acc
 
 **Installation:**
 
-'npx -y @modelcontextprotocol/server-filesystem /path/to/research/data'
+`npx -y @modelcontextprotocol/server-filesystem /path/to/research/data`
 
 
 **Five Interaction Prompts**:
 
 1. **Field Data Organization**:
 ```
-   "I have 50 CSV files from soil sampling campaigns collected across different field sites in 2024. Each file contains columns for site_id, latitude, longitude, soil_pH, organic_matter_percent, and sampling_date. Please analyze the directory structure, identify all CSV files, and create a consolidated dataset that aggregates soil pH measurements by geographic region. Export the results as a summary report."
+   "I have 50 CSV files from soil sampling campaigns collected across different field sites in 2024. 
+    Each file contains columns for site_id, latitude, longitude, soil_pH, organic_matter_percent, and sampling_date. 
+    Please analyze the directory structure, identify all CSV files, and create a consolidated dataset that aggregates 
+    soil pH measurements by geographic region. Export the results as a summary report."
 ```
 
 2. **Climate Data Processing**:
