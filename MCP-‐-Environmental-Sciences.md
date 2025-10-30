@@ -110,10 +110,13 @@ The File System MCP Server provides secure file operations with configurable acc
 
 1. **Field Data Organization**:
 ```
-   "I have 50 CSV files from soil sampling campaigns collected across different field sites in 2024. 
-    Each file contains columns for site_id, latitude, longitude, soil_pH, organic_matter_percent, 
-    and sampling_date. Please analyze the directory structure, identify all CSV files, and create 
-    a consolidated dataset that aggregates soil pH measurements by geographic region. 
+   "I have 2 CSV files from soil sampling campaigns collected across different field sites. 
+    One file contains soil properties with columns: 
+    OBJECTID, Site_ID, Sand, Silt, Clay, SF_Very_Fine, SF_Fine, SF_Medium, SF_Coarse, SF_Very_Coarse, 
+    Texture_Abbrev, Texture. The other file has the field sites coordinates with columns: 
+    OBJECTID,Site_ID,X,Y.
+    Please analyze the directory structure, identify the related CSV files, and create 
+    a consolidated dataset that aggregates soil textures by geographic region. 
     Export the results as a summary report."
 ```
 
