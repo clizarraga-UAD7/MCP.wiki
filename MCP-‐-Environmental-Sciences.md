@@ -1,3 +1,10 @@
+
+<img src="https://images.unsplash.com/photo-1457530378978-8bac673b8062?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170" width=800>
+
+(Image credit: [Francesco Gallarotti](https://unsplash.com/@gallarotti) , Unsplash)
+
+***
+
 ### Field Data Collection and Management
 
 **Immediate Applications**:
@@ -148,7 +155,264 @@ PostgreSQL MCP servers provide direct database integration with PostGIS spatial 
 
 **Installation:**
 
+`uvx database-mcp`
 
+#### Configure with PostGIS-enabled PostgreSQL connection
+
+
+**Five Interaction Prompts**:
+
+1. **Water Quality Monitoring Analysis**:
+```
+   "Query the environmental_monitoring database to retrieve all water quality measurements from
+    monitoring stations within a 50km radius of coordinates (45.5231, -122.6765) for the past 5
+    years. Calculate temporal trends for dissolved oxygen, pH, and nitrate concentrations. 
+    Identify stations showing statistically significant deterioration in any parameter 
+    using Mann-Kendall trend analysis."
+```
+
+2. **Species Occurrence Database Query**:
+```
+   "Access the biodiversity_observations table and perform a spatial join with the
+    protected_areas table to determine which endangered species (conservation_status = 'EN' 
+    or 'CR') have been observed outside protected area boundaries in the last 3 years. 
+    Generate a report showing species names, observation frequencies, and distance to 
+    nearest protected area."
+```
+
+3. **Climate Station Data Extraction**:
+```
+   "From the climate_stations database, extract all daily temperature and precipitation records
+    for stations located in mountainous terrain (elevation > 1500m) during the 2020-2024 period.
+    Calculate the rate of warming per decade for each station and identify which elevation bands
+    show the most pronounced temperature increases."
+```
+
+4. **Land Cover Change Detection**:
+```
+   "Query the land_cover_time_series table to identify all grid cells that transitioned from
+   forest cover to agricultural land between 2010 and 2024. Calculate the total area converted
+   per watershed, and cross-reference with the stream_health_metrics table to assess correlation
+   between deforestation rates and stream ecosystem integrity scores."
+```
+
+5. **Pollution Source Attribution**:
+```
+   "Analyze the air_quality_measurements table in conjunction with the industrial_facilities
+   table to identify potential point sources of PM2.5 pollution. For each monitoring station
+   showing PM2.5 concentrations exceeding WHO guidelines, create a buffer zone analysis to
+   identify all industrial facilities within prevailing wind direction paths and rank them by
+   emission inventory data."
+```
+
+### C. GIS MCP Server
+**Purpose:** Perform advanced geospatial operations, coordinate transformations, spatial statistics, and cartographic analysis.
+
+The GIS MCP Server connects LLMs to GIS operations using Python libraries including GeoPandas, Rasterio, and PySAL, enabling spatial autocorrelation, clustering, and neighborhood analysis ([GitHub](https://github.com/mahdin75/gis-mcp)).
+
+**Installation:**
+
+`npx -y @smithery/cli install @mahdin75/gis-mcp --client claude`
+
+**Five Interaction Prompts**:
+
+1. **Habitat Connectivity Analysis**:
+```
+   "Load the forest_patches.shp shapefile and analyze landscape connectivity for large mammals.
+    Create 5km buffer zones around each patch, identify connecting corridors, perform a 
+    least-cost path analysis between major habitat fragments, and calculate landscape metrics
+    including patch cohesion index and effective mesh size. Generate both a static map and an 
+    interactive web map showing connectivity corridors."
+```
+
+2. **Watershed Delineation and Morphometry**:
+```
+   "Using the digital elevation model (DEM.tif), delineate all watersheds draining into the
+    study area's main river system. Calculate morphometric parameters for each watershed 
+    including area, perimeter, mean elevation, slope, aspect distribution, and drainage 
+    density. Classify watersheds by their susceptibility to flash flooding based on these 
+    geometric properties."
+```
+
+3. **Species Distribution Modeling Preparation**:
+```
+   "I have point occurrence data for an invasive plant species 
+   (invasive_species_locations.geojson) and environmental raster layers (temperature.tif,
+    precipitation.tif, soil_type.tif). Extract environmental variable values at each occurrence
+    point, perform a spatial autocorrelation analysis using Moran's I to check for spatial
+    clustering, and create a 10km buffer around known occurrences to define the accessible area
+    for distribution modeling."
+```
+
+4. **Climate Zone Classification**:
+```
+   "Load temperature and precipitation raster datasets covering the entire study region. 
+    Implement Köppen-Geiger climate classification, create polygon boundaries for each climate
+    zone, and calculate transition zones where classification uncertainty exceeds a specified
+    threshold. Generate a publication-quality map with appropriate color schemes and export 
+    shapefiles of climate zone boundaries."
+```
+
+5. **Urban Heat Island Analysis**:
+```
+   "Using Landsat thermal band data (LST_summer.tif) and land cover classification 
+   (landcover.tif), calculate land surface temperature statistics for different land cover 
+   types. Perform hot spot analysis (Getis-Ord Gi*) to identify statistically significant urban
+   heat island locations. Create a multi-layer map showing temperature anomalies, vegetation
+  indices, and imperviousness, then export the analysis as both PNG and interactive HTML
+  formats."
+```
+
+### D. Web Search & Fetch MCP Server
+**Purpose:** Retrieve scientific literature, access online environmental databases, and gather current research findings.
+
+The Fetch MCP server provides web content fetching and conversion capabilities optimized for LLM usage ([Apidog](https://apidog.com/blog/top-10-mcp-servers/), [Model Context Protocol](https://modelcontextprotocol.io/examples)).
+
+**Installation:**
+
+`uvx mcp-server-fetch`
+
+**Five Interaction Prompts**:
+
+1. **Literature Review on Emerging Topics**:
+```
+   "Search for recent peer-reviewed articles (2023-2025) on 'microplastic accumulation in
+    freshwater ecosystems' focusing on detection methodologies and ecological impacts. 
+    Retrieve and summarize the key findings from the top 5 most-cited papers, extract their
+    reported concentration ranges, and identify consensus methodological approaches and 
+    remaining research gaps."
+```
+
+2. **Climate Data Repository Access**:
+```
+   "Access the NOAA National Centers for Environmental Information website and retrieve
+    information about available climate datasets for the Pacific Northwest region covering 
+    1990-2024. Identify datasets with daily temporal resolution that include temperature,
+    precipitation, and extreme weather event indices. Provide download links and metadata
+    specifications for the most comprehensive datasets."
+```
+
+3. **Regulatory Standards Research**:
+```
+   "Search EPA and European Environment Agency websites for current regulatory standards on
+    surface water quality parameters including dissolved oxygen, nitrogen compounds, and heavy
+    metals. Create a comparison table showing threshold values across different jurisdictions
+    and summarize recent updates or proposed changes to these standards in the past 2 years."
+```
+
+4. **Species Conservation Status Updates**:
+```
+   "Query the IUCN Red List database for the current conservation status of all amphibian
+   species found in tropical montane ecosystems of Central America. Retrieve population trend
+   information, primary threat classifications, and conservation action recommendations. 
+   Identify species that have experienced status changes in the past 5 years."
+```
+
+5. **Methodological Protocol Retrieval**:
+```
+   "Search for and retrieve detailed protocols from the LTER Network and similar ecological
+    research networks for standardized vegetation sampling in temperate forests. Locate
+    protocols that specify quadrat sizes, sampling intensity recommendations, and quality
+    assurance procedures. Compile these into a comparative summary highlighting similarities 
+    and differences across networks."
+```
+
+### E. Python Environment MCP Server
+**Purpose:** Execute statistical analyses, run environmental models, and perform data science workflows using Python scientific stack.
+
+Python Environment MCP servers provide persistent REPL environments through MCP protocol, allowing code execution, variable management, and package installation ([Glama](https://glama.ai/mcp/servers?query=Creating+a+Postgres+MCP+server+in+Python)).
+
+**Installation:**
+
+```
+# Install Python REPL MCP server
+uvx python-repl-mcp
+```
+
+**Five Interaction Prompts**:
+
+1. **Time Series Decomposition Analysis**:
+```
+   "Load the 30-year monthly stream discharge dataset from discharge_data.csv using pandas. 
+    Perform seasonal decomposition using statsmodels STL (Seasonal-Trend decomposition using LOESS) 
+    to separate the trend, seasonal, and residual components. Test for stationarity using the 
+    Augmented Dickey-Fuller test, and if non-stationary, apply appropriate differencing. 
+    Generate diagnostic plots showing the original series, decomposed components, and 
+    autocorrelation/partial autocorrelation functions."
+```
+
+2. **Biodiversity Indices Calculation**:
+```
+   "Using the species abundance matrix in community_data.csv (rows = sites, columns = species), 
+    calculate alpha diversity metrics including Shannon-Wiener diversity index, Simpson's diversity, 
+    species richness, and Pielou's evenness for each site. Perform a rarefaction analysis to account 
+    for different sampling efforts, and create interpolation curves to estimate expected species 
+    richness at standardized sample sizes. Use scipy and scikit-bio libraries for calculations."
+```
+
+3. **Multivariate Environmental Ordination**:
+```
+   "Load environmental variables (soil_chemistry.csv) and species composition data (species_matrix.csv) 
+   from a vegetation survey. Perform detrended correspondence analysis (DCA) to assess gradient length, 
+   then apply redundancy analysis (RDA) to relate species composition to environmental variables. 
+   Conduct Monte Carlo permutation tests (999 permutations) to assess significance of environmental 
+   constraints. Generate ordination biplots with species scores and environmental vectors using matplotlib."
+```
+
+4. **Spatial Interpolation of Climate Variables**:
+```
+   "I have point measurements of annual precipitation from 200 weather stations (stations.csv 
+    with lat, lon, precipitation_mm columns). Perform spatial interpolation using multiple methods: 
+   inverse distance weighting (IDW), ordinary kriging, and regression-kriging with elevation as a covariate. 
+   Compare methods using leave-one-out cross-validation, reporting RMSE and R² for each. 
+   Generate continuous precipitation surfaces at 1km resolution and export as GeoTIFF format using rasterio."
+```
+
+5. **Remote Sensing Vegetation Index Processing**:
+```
+   "Load multispectral satellite imagery bands (red.tif and NIR.tif) using rasterio. 
+    Calculate NDVI (Normalized Difference Vegetation Index) for the entire scene, 
+    apply cloud masking using the QA band, and perform temporal smoothing using 
+    Savitzky-Golay filter to reduce noise. Classify the NDVI image into vegetation 
+    density classes (bare soil, sparse vegetation, moderate, dense) using natural 
+    breaks (Jenks) classification. Compute zonal statistics for NDVI within land 
+    management units defined in management_zones.shp using rasterstats library."
+```
+
+## General Configuration Instructions
+To configure these servers in Claude Desktop, navigate to:
+**Settings → Developer → Edit Config**
+
+Add entries to your `claude_desktop_config.json` file following this template structure:
+``` json
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/research/data"]
+    },
+    "database": {
+      "command": "uvx",
+      "args": ["database-mcp"],
+      "env": {
+        "DB_CONFIGS": "[{\"id\":\"enviro_db\",\"db_type\":\"pg\",\"configuration\":{\"host\":\"localhost\",\"port\":5432,\"user\":\"researcher\",\"password\":\"password\",\"dbname\":\"environmental_data\"}}]"
+      }
+    },
+    "gis-mcp": {
+      "command": "npx",
+      "args": ["-y", "@smithery/cli", "install", "@mahdin75/gis-mcp"]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
+    },
+    "python-env": {
+      "command": "uvx",
+      "args": ["python-repl-mcp"]
+    }
+  }
+}
+```
 
 ***
 
