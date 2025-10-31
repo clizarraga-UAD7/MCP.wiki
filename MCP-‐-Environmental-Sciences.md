@@ -110,11 +110,10 @@ The File System MCP Server provides secure file operations with configurable acc
 
 1. **Field Data Organization**:
 ```
-   "I have 2 CSV files from soil sampling campaigns collected across different field sites. 
-    One file contains soil properties with columns: 
-    OBJECTID, Site_ID, Sand, Silt, Clay, SF_Very_Fine, SF_Fine, SF_Medium, SF_Coarse, SF_Very_Coarse, 
-    Texture_Abbrev, Texture. The other file has the field sites coordinates with columns: 
-    OBJECTID,Site_ID,X,Y.
+   "I have 2 CSV files in the soil_data directory from soil sampling campaigns collected across different field sites. 
+    One file contains soil properties with columns: OBJECTID, Site_ID, Sand, Silt, Clay, 
+    SF_Very_Fine, SF_Fine, SF_Medium, SF_Coarse, SF_Very_Coarse, Texture_Abbrev, Texture. 
+    The other file has the field sites coordinates with columns: OBJECTID,Site_ID,X,Y.
     Please analyze the directory structure, identify the related CSV files, and create 
     a consolidated dataset that aggregates soil textures by geographic region. 
     Export the results as a summary report."
@@ -122,8 +121,8 @@ The File System MCP Server provides secure file operations with configurable acc
 
 2. **Climate Data Processing**:
 ```
-   "Examine the climate_data directory containing NetCDF files with daily temperature and precipitation 
-    measurements from 2000-2024. Extract monthly averages for temperature and total monthly precipitation, 
+   "Examine the climate_data directory containing a CSV data file with daily temperatures (max and min) and precipitation 
+    measurements from 2020-2025. Extract monthly averages for temperature (max and min) and total monthly precipitation, 
     then identify any temporal trends or anomalies that exceed 2 standard deviations from the historical mean. 
     Generate visualization specifications for these trends."
 ```
