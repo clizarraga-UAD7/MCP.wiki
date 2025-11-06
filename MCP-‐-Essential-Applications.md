@@ -123,7 +123,8 @@ _No installation needed_
 1. "Organize my scattered R scripts in /analysis into categorical subdirectories (data-cleaning, statistical-models, visualization) based on script content."
 
 ### 4. Web Search & Fetch MCP Server
-**Purpose:** Retrieve scientific literature, access online environmental databases, and gather current research findings.
+
+**Description:** Retrieve scientific literature, access online environmental databases, and gather current research findings.
 
 The Fetch MCP server provides web content fetching and conversion capabilities optimized for LLM usage ([Apidog](https://apidog.com/blog/top-10-mcp-servers/), [Model Context Protocol](https://modelcontextprotocol.io/examples)).
 
@@ -194,28 +195,6 @@ _No installation needed_
     and differences across networks."
 ```
 
-
-
-### 5. Context7 Documentation MCP Server
-Probability of Use: 75%
-
-**Description:** Provides up-to-date package documentation for scientific Python libraries, enabling accurate code generation and reducing hallucinations when using specialized tools.
-
-**GitHub:** Context7 integration
-
-**Documentation:** [https://docs.context7.ai/](https://docs.context7.ai/)
-
-**Installation:**
-
-Installation through MCP client configuration
-
-**Prompt Examples:**
-
-1. "Get the latest GeoPandas documentation for performing spatial joins between my point observations and polygon study areas."
-1. "Look up current best practices for rasterio window reading when processing large satellite imagery datasets in chunks."
-1. "Find xarray documentation examples for computing climate anomalies from multi-dimensional NetCDF temperature datasets."
-1. "Retrieve scikit-learn RandomForestClassifier parameter documentation with examples for tuning my habitat classification model."
-1. "Access the latest PySAL spatial weights documentation to understand distance band specifications for spatial autocorrelation analysis."
 
 
 ***
