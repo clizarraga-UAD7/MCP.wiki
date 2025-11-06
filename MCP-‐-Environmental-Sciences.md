@@ -265,59 +265,53 @@ The GIS MCP Server connects LLMs to GIS operations using Python libraries includ
   formats."
 ```
 
-### D. Web Search & Fetch MCP Server
-**Purpose:** Retrieve scientific literature, access online environmental databases, and gather current research findings.
+###  6. Excel Data Analysis MCP Server
+Probability of Use: 85%
 
-The Fetch MCP server provides web content fetching and conversion capabilities optimized for LLM usage ([Apidog](https://apidog.com/blog/top-10-mcp-servers/), [Model Context Protocol](https://modelcontextprotocol.io/examples)).
+**Description:** Comprehensive Excel file management enabling natural language interaction with spreadsheets. Supports reading, writing, analyzing, and visualizing data from XLSX, XLS, CSV, and other formats.
 
-**Installation:**
+**GitHub:** [https://github.com/yzfly/mcp-excel-server](https://github.com/yzfly/mcp-excel-server)
 
-`uvx mcp-server-fetch`
+**Documentation:** Repository README with examples
 
-**Five Interaction Prompts**:
+**Installation:** 
 
-1. **Literature Review on Emerging Topics**:
-```
-   "Search for recent peer-reviewed articles (2023-2025) on 'microplastic accumulation in
-    freshwater ecosystems' focusing on detection methodologies and ecological impacts. 
-    Retrieve and summarize the key findings from the top 5 most-cited papers, extract their
-    reported concentration ranges, and identify consensus methodological approaches and 
-    remaining research gaps."
-```
+`bashuvx mcp-excel-server`
 
-2. **Climate Data Repository Access**:
-```
-   "Access the NOAA National Centers for Environmental Information website and retrieve
-    information about available climate datasets for the Pacific Northwest region covering 
-    1990-2024. Identify datasets with daily temporal resolution that include temperature,
-    precipitation, and extreme weather event indices. Provide download links and metadata
-    specifications for the most comprehensive datasets."
-```
+**SERVER:** Excel Data Analysis MCP Server
 
-3. **Regulatory Standards Research**:
-```
-   "Search EPA and European Environment Agency websites for current regulatory standards on
-    surface water quality parameters including dissolved oxygen, nitrogen compounds, and heavy
-    metals. Create a comparison table showing threshold values across different jurisdictions
-    and summarize recent updates or proposed changes to these standards in the past 2 years."
+**Prerequisites:**
+
+* Python 3.10+
+* _uv_ package manager (recommended) or pip
+
+**Installation Steps:**
+```bash
+# Method 1: Using uv (recommended)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv tool install mcp-excel-server
+
+# Method 2: Using pip
+pip install mcp-excel-server --break-system-packages
 ```
 
-4. **Species Conservation Status Updates**:
-```
-   "Query the IUCN Red List database for the current conservation status of all amphibian
-   species found in tropical montane ecosystems of Central America. Retrieve population trend
-   information, primary threat classifications, and conservation action recommendations. 
-   Identify species that have experienced status changes in the past 5 years."
+**Configuration for Claude Desktop:**
+``` json{
+  "excel-mcp": {
+    "command": "uvx",
+    "args": ["mcp-excel-server"]
+  }
+}
 ```
 
-5. **Methodological Protocol Retrieval**:
-```
-   "Search for and retrieve detailed protocols from the LTER Network and similar ecological
-    research networks for standardized vegetation sampling in temperate forests. Locate
-    protocols that specify quadrat sizes, sampling intensity recommendations, and quality
-    assurance procedures. Compile these into a comparative summary highlighting similarities 
-    and differences across networks."
-```
+**Prompt Examples:**
+
+1. "Read my field_data_2024.xlsx file and generate summary statistics (mean, median, standard deviation) for the columns 'temperature', 'humidity', and 'soil_moisture'."
+1. "Create a pivot table from my species_counts.xlsx showing total abundance by species and habitat type, then export as CSV."
+1. "Analyze the water_quality.xlsx file for missing values and outliers in pH, dissolved_oxygen, and turbidity columns. Generate a data quality report."
+1. "Import my three CSV files (plot1.csv, plot2.csv, plot3.csv) into separate sheets of analysis.xlsx and create comparison charts for biomass measurements."
+1. "Filter my sensor_data.xlsx to include only records where temperature > 30°C and timestamp is between May-August 2024, then calculate monthly averages."
+
 
 ### E. Python Environment MCP Server
 **Purpose:** Execute statistical analyses, run environmental models, and perform data science workflows using Python scientific stack.
