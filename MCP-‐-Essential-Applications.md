@@ -115,7 +115,6 @@ _No installation needed_
 
 **Prompt Examples:**
 
-
 1. "Search my /research-data directory recursively for all CSV files containing 'temperature' or 'precipitation' in the filename from 2023-2024."
 1. "Create a standardized directory structure for my new field study: /study-2025/{raw-data, processed-data, scripts, figures, manuscripts}."
 1. "List all files in /sensor-data modified in the last 7 days and check which haven't been backed up to the archive folder."
