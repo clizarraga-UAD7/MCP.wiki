@@ -1,4 +1,4 @@
-## Basic must have MCP
+## Basic recommended MCP servers
 
 <img src="https://images.unsplash.com/photo-1679110667877-408593fab0f6?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171" width=600>
 
