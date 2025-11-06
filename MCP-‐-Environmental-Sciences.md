@@ -95,177 +95,116 @@ These MCP servers enable researchers to:
 * Access domain-specific computational tools through natural language interfaces
 * Bridge data management, statistical analysis, and GIS operations in unified workflows
 
-## Five Essential MCP Servers for Environmental Sciences Research
+****
 
-### A. **File System MCP Server**
-**Purpose:** Secure access to research data files, enabling analysis of field data, remote sensing imagery, and experimental results.
-The File System MCP Server provides secure file operations with configurable access controls for reading, writing, and manipulating local files ([Apidog](https://apidog.com/blog/top-10-mcp-servers/), [Model Context Protocol](https://modelcontextprotocol.io/examples)).
+## Essential MCP Servers for Environmental Sciences Research
 
-**Installation:**
+### 1. GIS-MCP Server
+Probability of Use: 95%
 
-`npx -y @modelcontextprotocol/server-filesystem /path/to/research/data`
+**Description:** A comprehensive Model Context Protocol server that connects Large Language Models to advanced GIS operations using _GeoPandas, Rasterio, PySAL_, and other geospatial libraries. Provides vector and raster analysis, spatial statistics, coordinate transformations, and zonal statistics.
 
+**GitHub:** [https://github.com/mahdin75/gis-mcp](https://github.com/mahdin75/gis-mcp)
 
-**Five Interaction Prompts**:
-
-1. **Field Data Organization**:
-```
-   "I have 2 CSV files in the soil_data directory from soil sampling campaigns collected across different field sites. 
-    One file contains soil properties with columns: OBJECTID, Site_ID, Sand, Silt, Clay, 
-    SF_Very_Fine, SF_Fine, SF_Medium, SF_Coarse, SF_Very_Coarse, Texture_Abbrev, Texture. 
-    The other file has the field sites coordinates with columns: OBJECTID,Site_ID,X,Y.
-    Please analyze the directory structure, identify the related CSV files, and create 
-    a consolidated dataset that aggregates soil textures by geographic region. 
-    Export the results as a summary report."
-```
-
-2. **Climate Data Processing**:
-```
-   "Examine the climate_data directory containing a CSV data file with daily temperatures (max and min) and precipitation 
-    measurements from 2020-2025. Extract monthly averages for temperature (max and min) and total monthly precipitation, 
-    then identify any temporal trends or anomalies that exceed 2 standard deviations from the historical mean. 
-    Generate visualization specifications for these trends."
-```
-
-3. **Species Distribution Data Management**:
-```
-   "Review the biodiversity_surveys folder containing Excel files from quarterly field surveys. Each file has
-    sheets for 'species_observed', 'habitat_conditions', and 'environmental_variables'. Create a unified 
-    database structure recommendation and identify which files have incomplete metadata or missing
-    georeferencing information."
-```
-
-4. **Remote Sensing Image Catalog**:
-```
-   "Scan the satellite_imagery directory and create an inventory of all GeoTIFF files, extracting metadata 
-    including acquisition date, spatial resolution, coordinate reference system, and spectral bands. 
-    Organize this information into a searchable catalog and flag any images with cloud cover exceeding 20%
-    based on filename conventions."
-```
-
-5. **Research Output Documentation**:
-```
-   "Navigate through my project directories and locate all R scripts, Python notebooks, and associated output
-    files from the land-use-change analysis. Generate a workflow diagram showing data dependencies between
-    scripts and identify any missing intermediate files that would prevent reproduction of the analysis."
-```
-
-### B. PostgreSQL/SQLite MCP Server (with PostGIS)
-**Purpose:** Query and manage spatial databases containing environmental observations, monitoring station data, and ecological survey results.
-
-PostgreSQL MCP servers provide direct database integration with PostGIS spatial extension support, enabling SQL query execution and database schema inspection ([PulseMCP](https://www.pulsemcp.com/servers/modelcontextprotocol-postgres)).
+Documentation: [https://gis-mcp.com/getting-started/](https://gis-mcp.com/getting-started/)
 
 **Installation:**
-
-`uvx database-mcp`
-
-#### Configure with PostGIS-enabled PostgreSQL connection
-
-
-**Five Interaction Prompts**:
-
-1. **Water Quality Monitoring Analysis**:
-```
-   "Query the environmental_monitoring database to retrieve all water quality measurements from
-    monitoring stations within a 50km radius of coordinates (45.5231, -122.6765) for the past 5
-    years. Calculate temporal trends for dissolved oxygen, pH, and nitrate concentrations. 
-    Identify stations showing statistically significant deterioration in any parameter 
-    using Mann-Kendall trend analysis."
+```bash
+pip install gis-mcp --break-system-packages
 ```
 
-2. **Species Occurrence Database Query**:
-```
-   "Access the biodiversity_observations table and perform a spatial join with the
-    protected_areas table to determine which endangered species (conservation_status = 'EN' 
-    or 'CR') have been observed outside protected area boundaries in the last 3 years. 
-    Generate a report showing species names, observation frequencies, and distance to 
-    nearest protected area."
-```
-
-3. **Climate Station Data Extraction**:
-```
-   "From the climate_stations database, extract all daily temperature and precipitation records
-    for stations located in mountainous terrain (elevation > 1500m) during the 2020-2024 period.
-    Calculate the rate of warming per decade for each station and identify which elevation bands
-    show the most pronounced temperature increases."
+**Claude Desktop configuration:**
+```json
+{
+  "mcpServers": {
+    "gis-mcp": {
+    "command": "python",
+    "args": ["-m", "gis_mcp"]
+    }
+  }
+}
 ```
 
-4. **Land Cover Change Detection**:
-```
-   "Query the land_cover_time_series table to identify all grid cells that transitioned from
-   forest cover to agricultural land between 2010 and 2024. Calculate the total area converted
-   per watershed, and cross-reference with the stream_health_metrics table to assess correlation
-   between deforestation rates and stream ecosystem integrity scores."
-```
+**Prompt Examples:**
 
-5. **Pollution Source Attribution**:
-```
-   "Analyze the air_quality_measurements table in conjunction with the industrial_facilities
-   table to identify potential point sources of PM2.5 pollution. For each monitoring station
-   showing PM2.5 concentrations exceeding WHO guidelines, create a buffer zone analysis to
-   identify all industrial facilities within prevailing wind direction paths and rank them by
-   emission inventory data."
-```
+1. "Analyze the spatial autocorrelation of my soil sampling data using Moran's I statistic. The shapefile is located at `/data/soil_samples.shp` with the attribute 'organic_carbon'."
+1. "Calculate zonal statistics for precipitation values from the raster `/climate/precip_annual.tif` within the watershed polygons in `/watersheds/basins.shp`."
+1. "Perform a buffer analysis of 500 meters around all weather station points in `/stations/locations.shp` and clip this buffer with the study area polygon."
+1. "Reproject my vegetation survey coordinates from WGS84 to UTM Zone 12N and calculate the area of each polygon in square meters."
+1. "Create a Getis-Ord G hot spot analysis for the temperature measurements in my `field_temps.shp` file to identify statistically significant clusters."
 
-### C. GIS MCP Server
-**Purpose:** Perform advanced geospatial operations, coordinate transformations, spatial statistics, and cartographic analysis.
 
-The GIS MCP Server connects LLMs to GIS operations using Python libraries including GeoPandas, Rasterio, and PySAL, enabling spatial autocorrelation, clustering, and neighborhood analysis ([GitHub](https://github.com/mahdin75/gis-mcp)).
+### 2. National Weather Service MCP Server
+Probability of Use: 90%
+
+**Description:** Integrates with NOAA's National Weather Service API to provide real-time weather alerts, detailed forecasts, and historical weather data for U.S. locations using coordinates or state codes.
+
+**GitHub:** [https://github.com/akaramanapp/weather-mcp-server](https://github.com/akaramanapp/weather-mcp-server)
+
+**Documentation:** See repository README
 
 **Installation:**
-
-`npx -y @smithery/cli install @mahdin75/gis-mcp --client claude`
-
-**Five Interaction Prompts**:
-
-1. **Habitat Connectivity Analysis**:
-```
-   "Load the forest_patches.shp shapefile and analyze landscape connectivity for large mammals.
-    Create 5km buffer zones around each patch, identify connecting corridors, perform a 
-    least-cost path analysis between major habitat fragments, and calculate landscape metrics
-    including patch cohesion index and effective mesh size. Generate both a static map and an 
-    interactive web map showing connectivity corridors."
+```bash
+pip install weather-mcp-server --break-system-packages
 ```
 
-2. **Watershed Delineation and Morphometry**:
-```
-   "Using the digital elevation model (DEM.tif), delineate all watersheds draining into the
-    study area's main river system. Calculate morphometric parameters for each watershed 
-    including area, perimeter, mean elevation, slope, aspect distribution, and drainage 
-    density. Classify watersheds by their susceptibility to flash flooding based on these 
-    geometric properties."
-```
-
-3. **Species Distribution Modeling Preparation**:
-```
-   "I have point occurrence data for an invasive plant species 
-   (invasive_species_locations.geojson) and environmental raster layers (temperature.tif,
-    precipitation.tif, soil_type.tif). Extract environmental variable values at each occurrence
-    point, perform a spatial autocorrelation analysis using Moran's I to check for spatial
-    clustering, and create a 10km buffer around known occurrences to define the accessible area
-    for distribution modeling."
+**Claude Desktop configuration:**
+```json
+json{
+  "weather-nws": {
+    "command": "npx",
+    "args": ["-y", "weather-mcp-server"]
+  }
+}
 ```
 
-4. **Climate Zone Classification**:
-```
-   "Load temperature and precipitation raster datasets covering the entire study region. 
-    Implement Köppen-Geiger climate classification, create polygon boundaries for each climate
-    zone, and calculate transition zones where classification uncertainty exceeds a specified
-    threshold. Generate a publication-quality map with appropriate color schemes and export 
-    shapefiles of climate zone boundaries."
+**Prompt Examples:**
+
+1. "Get the current weather forecast for my field site at latitude 32.2217 and longitude -110.9265 (Tucson, Arizona) for the next 7 days."
+1. "Check for any active weather alerts in Arizona that might affect my scheduled field sampling tomorrow."
+1. "Compare the forecast precipitation for my three study sites: Site A (35.1, -106.6), Site B (36.8, -108.2), and Site C (34.5, -111.9)."
+1. "Retrieve hourly temperature and wind speed data for the next 48 hours at my weather station location (31.7, -106.3)."
+1. "Summarize severe weather warnings in New Mexico and determine if field work should be postponed this week."
+
+
+### 3. PostgreSQL MCP Server with PostGIS
+Probability of Use: 85%
+
+**Description:** Provides comprehensive PostgreSQL database access with PostGIS spatial extension support, enabling SQL query execution, schema inspection, and spatial database operations for environmental datasets.
+
+**GitHub:** [https://github.com/HenkDz/postgresql-mcp-server](https://github.com/HenkDz/postgresql-mcp-server)
+
+**Documentation:** Github README file
+
+**Installation:**
+```bash
+npx @henkey/postgres-mcp-server --connection-string "postgresql://user:pass@localhost:5432/envdb"
 ```
 
-5. **Urban Heat Island Analysis**:
+**Claude Desktop configuration:**
+```json
+{
+  "mcpServers": {
+    "postgresql-mcp": {
+      "command": "npx",
+      "args": [
+        "@henkey/postgres-mcp-server",
+        "--connection-string", "postgresql://user:password@localhost:5432/your_database"
+      ]
+    }
+  }
+}
 ```
-   "Using Landsat thermal band data (LST_summer.tif) and land cover classification 
-   (landcover.tif), calculate land surface temperature statistics for different land cover 
-   types. Perform hot spot analysis (Getis-Ord Gi*) to identify statistically significant urban
-   heat island locations. Create a multi-layer map showing temperature anomalies, vegetation
-  indices, and imperviousness, then export the analysis as both PNG and interactive HTML
-  formats."
-```
+**Prompt Examples:**
 
-###  6. Excel Data Analysis MCP Server
+1. "Query my species_observations table to find all records within 10 km of point (32.22, -110.92) collected after January 2024."
+1. "Create a spatial index on the 'geom' column of my water_quality_sites table and analyze query performance improvements."
+1. "Join my vegetation plots table with the climate zones layer based on spatial intersection and calculate average species richness per climate zone."
+1. "Generate a view that calculates the distance from each sampling point to the nearest stream using PostGIS ST_Distance function."
+1. "Export the results of a spatial query finding all protected areas overlapping with detected fire perimeters as a GeoJSON file."
+
+
+### 4. Excel Data Analysis MCP Server
 Probability of Use: 85%
 
 **Description:** Comprehensive Excel file management enabling natural language interaction with spreadsheets. Supports reading, writing, analyzing, and visualizing data from XLSX, XLS, CSV, and other formats.
@@ -274,32 +213,21 @@ Probability of Use: 85%
 
 **Documentation:** Repository README with examples
 
-**Installation:** 
-
-`bashuvx mcp-excel-server`
-
-**SERVER:** Excel Data Analysis MCP Server
-
-**Prerequisites:**
-
-* Python 3.10+
-* _uv_ package manager (recommended) or pip
-
-**Installation Steps:**
+**Installation:**
 ```bash
-# Method 1: Using uv (recommended)
-curl -LsSf https://astral.sh/uv/install.sh | sh
-uv tool install mcp-excel-server
-
-# Method 2: Using pip
-pip install mcp-excel-server --break-system-packages
+uvx mcp-excel-server
 ```
-
-**Configuration for Claude Desktop:**
-``` json{
-  "excel-mcp": {
-    "command": "uvx",
-    "args": ["mcp-excel-server"]
+**Claude Desktop configuration:**
+```json
+{
+  "mcpServers": {
+      "command": "uvx",
+      "args": [
+        "mcp-excel-server"
+      ],
+      "env": {
+        "PYTHONPATH": "/path/to/your/python"
+      }
   }
 }
 ```
@@ -308,12 +236,279 @@ pip install mcp-excel-server --break-system-packages
 
 1. "Read my field_data_2024.xlsx file and generate summary statistics (mean, median, standard deviation) for the columns 'temperature', 'humidity', and 'soil_moisture'."
 1. "Create a pivot table from my species_counts.xlsx showing total abundance by species and habitat type, then export as CSV."
-1. "Analyze the water_quality.xlsx file for missing values and outliers in pH, dissolved_oxygen, and turbidity columns. Generate a data quality report."
+"Analyze the water_quality.xlsx file for missing values and outliers in pH, dissolved_oxygen, and turbidity columns. Generate a data quality report."
 1. "Import my three CSV files (plot1.csv, plot2.csv, plot3.csv) into separate sheets of analysis.xlsx and create comparison charts for biomass measurements."
 1. "Filter my sensor_data.xlsx to include only records where temperature > 30°C and timestamp is between May-August 2024, then calculate monthly averages."
 
 
-### E. Python Environment MCP Server
+### 5. Data Exploration MCP Server
+Probability of Use: 80%
+
+**Description:** A specialized MCP server for autonomous data exploration on CSV-based datasets, providing intelligent insights with minimal effort through automated exploratory data analysis.
+
+**GitHub:** [https://github.com/reading-plus-ai/mcp-server-data-exploration](https://github.com/reading-plus-ai/mcp-server-data-exploration)
+
+**Documentation:** Repository README
+
+**Installation:**
+_Installation not needed_
+
+**Claude Desktop Configuration:**
+```json
+"mcpServers": {
+  "mcp-server-ds": {
+    "command": "uvx",
+    "args": [
+      "mcp-server-ds"
+    ]
+  }
+}
+```
+
+**Prompt Examples:**
+
+1. "Perform exploratory data analysis on my `climate_measurements.csv` dataset with the topic 'temperature and precipitation patterns in semi-arid regions'."
+1. "Analyze the `biodiversity_survey.csv` file focusing on species distribution patterns across different elevation gradients."
+1. "Generate 10 relevant research questions from my `soil_chemistry.csv` dataset and provide initial analytical insights for each."
+1. "Explore temporal trends in my `continuous_monitoring.csv` data spanning 2020-2024 and identify any significant seasonal patterns or anomalies."
+1. "Conduct correlation analysis on my `ecosystem_variables.csv` to identify key environmental drivers of primary productivity."
+
+
+### 6. Jupyter Notebook MCP Server
+Probability of Use: 90%
+
+**Description:** Enables real-time interaction with Jupyter notebooks, allowing AI to edit, execute, and document code for data analysis, statistical modeling, and scientific visualization.
+
+**GitHub:** [https://github.com/datalayer/jupyter-mcp-server](https://github.com/datalayer/jupyter-mcp-server)
+**Documentation:** [https://jupyter-mcp-server.datalayer.tech/](https://jupyter-mcp-server.datalayer.tech/)
+
+**Installation:**
+```bash
+pip install jupyter-mcp-server
+```
+**Claude Desktop configuration:*
+```json
+{
+  "mcpServers": {
+    "jupyter": {
+      "command": "uvx",
+      "args": ["jupyter-mcp-server@latest"],
+      "env": {
+        "JUPYTER_URL": "http://localhost:8888",
+        "JUPYTER_TOKEN": "MY_TOKEN",
+        "ALLOW_IMG_OUTPUT": "true"
+      }
+    }
+  }
+}
+```
+
+**Prompt Examples:**
+
+1. "Create a new Jupyter notebook and perform a complete time series analysis on my temperature data including trend decomposition, autocorrelation, and SARIMA forecasting."
+1. "Execute the data cleaning cells in my analysis.ipynb notebook, then add new cells to create publication-quality plots of species abundance using matplotlib and seaborn."
+1. "In my remote_sensing.ipynb notebook, calculate NDVI from Landsat bands and create a false-color composite visualization with proper legends and scale bars."
+1. "Set up a complete machine learning workflow in a new notebook: load my habitat_classification.csv, perform feature engineering, train a Random Forest classifier, and evaluate with cross-validation."
+1. "Debug and optimize the slow-running cell in my spatial_analysis.ipynb that processes large raster datasets, then document the optimization steps in markdown cells."
+
+
+### 7. OpenStreetMap MCP Server
+Probability of Use: 75%
+
+**Description:** Comprehensive geospatial intelligence through OSM data including geocoding, reverse geocoding, POI search, routing, and spatial analysis without API keys.
+
+**GitHub:** C[https://github.com/jagan-shanmugam/open-streetmap-mcp](https://github.com/jagan-shanmugam/open-streetmap-mcp)
+
+**Documentation:** Github README
+
+**Installation:**
+```bash
+# Installation varies by implementation
+```
+**Configuration for Claude Desktop**
+```json
+"mcpServers": {
+  "osm-mcp-server": {
+    "command": "uvx",
+    "args": [
+      "osm-mcp-server"
+    ]
+  }
+}
+```
+**Prompt Examples:**
+
+1. "Find all water bodies and streams within 5 km of my research station coordinates (32.22°N, 110.93°W) and export as a GeoJSON."
+1. "Calculate optimal hiking routes between my five field sampling points, avoiding steep terrain > 15% grade, and estimate travel time."
+1. "Geocode the list of field site addresses in my locations.txt file and return coordinates with accuracy assessments."
+1. "Search for all hospitals, fire stations, and emergency services within my study area boundary polygon and analyze accessibility."
+1. "Generate a comprehensive land use classification map for my watershed by querying OSM building, road, water, and vegetation features."
+
+
+### 8. GitHub Repository MCP Server
+Probability of Use: 80%
+
+**Description:** Official GitHub MCP server enabling repository management, code analysis, issue tracking, and collaborative development workflows through natural language.
+
+**GitHub:** [https://github.com/github/github-mcp-server](https://github.com/github/github-mcp-server)
+
+**Documentation:** Repository README and GitHub Docs
+
+**Installation:** [Documentation](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md#claude-desktop)
+
+**Claude Desktop configuration:**
+```json
+{
+  "mcpServers": {
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_PAT"
+      }
+    }
+  }
+}
+```
+**Prompt Examples:**
+
+1. "Clone the USGS streamflow analysis repository and examine their data processing pipeline for implementing in my watershed study."
+1. "Search GitHub for recent repositories implementing random forest algorithms for species distribution modeling with Python and scikit-learn."
+1. "Create a new issue in my research-analysis repository documenting the bug in the climate data preprocessing script with code examples."
+1. "Compare the implementation approaches for calculating landscape metrics in the three top-starred fragstats-python repositories."
+1. "Fork the biodiversity-indices repository, create a new branch called 'shannon-diversity-update', and prepare a pull request template."
+
+
+### 9. NASA Earth Data (CMR) MCP Server
+Probability of Use: 70%
+
+**Description:** Provides access to NASA's Common Metadata Repository for discovering and accessing Earth observation datasets including MODIS, Landsat, and climate data products.
+
+**GitHub:** [https://github.com/ProgramComputer/NASA-MCP-server](https://github.com/ProgramComputer/NASA-MCP-server)
+
+**Documentation:** NASA CMR API documentation
+
+**Installation:**
+```bash
+# Configuration specific to implementation
+```
+**Claude Desktop configuration:**
+```json
+{
+  "mcpServers": {
+    "nasa-mcp": {
+      "command": "npx",
+      "args": ["-y", "@programcomputer/nasa-mcp-server@latest"],
+      "env": {
+        "NASA_API_KEY": "your-api-key"
+      }
+    }
+  }
+}
+```
+where `you-api-key` is obtained from [https://api.nasa.gov/](https://api.nasa.gov/).
+
+**Prompt Examples:**
+
+1. "Search NASA's Common Metadata Repository for all MODIS land surface temperature products covering Arizona from January-December 2023."
+1. "Find Landsat 8 scenes with < 10% cloud cover for my study area (32.0-33.0°N, 110.0-111.0°W) during the 2024 growing season."
+1. "Query available SMAP soil moisture datasets at 9km resolution for North American monsoon analysis covering June-September 2020-2024."
+1. "Identify all GPM precipitation products with daily temporal resolution available for my watershed coordinates with data access URLs."
+1. "Search for ASTER digital elevation models covering my mountain research sites and check data availability and quality flags."
+
+***
+
+### 10. EPA Envirofacts MCP Server
+Probability of Use: 85%
+
+**Description:** Provides structured access to U.S. EPA environmental data including regulated facilities, chemical releases (TRI), water violations, hazardous waste sites (RCRA), air quality monitoring, and Superfund sites through the Envirofacts API.
+
+**GitHub:** [https://github.com/zachegner/envirofacts-mcp](https://github.com/zachegner/envirofacts-mcp)
+
+**Documentation:** EPA Envirofacts API Documentation
+
+**Installation:**
+```bash
+git clone https://github.com/zachegner/envirofacts-mcp
+cd envirofacts-mcp
+uv sync
+```
+**Claude Desktop configuration:**
+```json
+{
+  "mcpServers": {
+    "epa-envirofacts": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/Users/yourusername/path/to/envirofacts-mcp",
+        "run",
+        "python",
+        "server.py"
+      ]
+    }
+  }
+}
+```
+**Prompt Examples:**
+
+1. "Get a comprehensive environmental summary for ZIP code 85721 in Tucson, AZ within a 5-mile radius, including all TRI facilities, water quality violations, and hazardous waste sites."
+1. "Query the Toxics Release Inventory for all facilities in Arizona that reported mercury releases above 100 pounds in 2023, sorted by total releases."
+1. "Find all EPA-regulated facilities within 10 km of coordinates (32.22, -110.93) and categorize them by environmental program (RCRA, NPDES, TRI)."
+1. "Retrieve Safe Drinking Water Information System (SDWIS) violations for Pima County water systems over the past 5 years and analyze violation types."
+1. "Generate a report on air quality non-attainment areas in the southwestern United States and correlate with major emission sources."
+
+
+### 11. National Park Service MCP Server
+Probability of Use: 70%
+
+**Description:** Provides real-time access to National Park Service data including park information, alerts, visitor centers, campgrounds, events, and activities through the NPS API.
+
+**GitHub:** [https://github.com/KyrieTangSheng/mcp-server-nationalparks](https://github.com/KyrieTangSheng/mcp-server-nationalparks)
+
+**Documentation:** NPS API Documentation
+
+**Installation:**
+```bash
+npx -y mcp-server-nationalparks
+```
+Requires NPS API key from [https://www.nps.gov/subjects/developer/get-started.htm](https://www.nps.gov/subjects/developer/get-started.htm)
+
+**Claude Desktop configuration:**
+```json
+{
+  "mcpServers": {
+    "nationalparks": {
+      "command": "npx",
+      "args": ["-y", "mcp-server-nationalparks"],
+      "env": {
+        "NPS_API_KEY": "YOUR_NPS_API_KEY"
+      }
+    }
+  }
+}
+```
+
+**Prompt Examples:**
+
+1. "List all national parks within 200 miles of Tucson, Arizona with current fire danger ratings and visitor alerts."
+1. "Retrieve detailed ecological information about Saguaro National Park including threatened and endangered species lists and habitat descriptions."
+1. "Find all NPS units in the Sonoran Desert bioregion with research permits available for graduate student field work."
+1. "Query current and historical visitor statistics for Grand Canyon National Park and correlate with seasonal climate patterns."
+1. "Get all available campground information within Olympic National Park including elevation, accessibility, and seasonal closures for field campaign planning."
+
+
+****
+
+
+### 12. Python Environment MCP Server
 **Purpose:** Execute statistical analyses, run environmental models, and perform data science workflows using Python scientific stack.
 
 Python Environment MCP servers provide persistent REPL environments through MCP protocol, allowing code execution, variable management, and package installation ([Glama](https://glama.ai/mcp/servers?query=Creating+a+Postgres+MCP+server+in+Python)).
@@ -329,7 +524,7 @@ uvx python-repl-mcp
 
 1. **Time Series Decomposition Analysis**:
 ```
-   "Load the 30-year monthly stream discharge dataset from discharge_data.csv using pandas. 
+   "Load the 30-year monthly stream discharge dataset from `discharge_data.csv` using pandas. 
     Perform seasonal decomposition using statsmodels STL (Seasonal-Trend decomposition using LOESS) 
     to separate the trend, seasonal, and residual components. Test for stationarity using the 
     Augmented Dickey-Fuller test, and if non-stationary, apply appropriate differencing. 
@@ -339,7 +534,7 @@ uvx python-repl-mcp
 
 2. **Biodiversity Indices Calculation**:
 ```
-   "Using the species abundance matrix in community_data.csv (rows = sites, columns = species), 
+   "Using the species abundance matrix in `community_data.csv` (rows = sites, columns = species), 
     calculate alpha diversity metrics including Shannon-Wiener diversity index, Simpson's diversity, 
     species richness, and Pielou's evenness for each site. Perform a rarefaction analysis to account 
     for different sampling efforts, and create interpolation curves to estimate expected species 
@@ -348,7 +543,7 @@ uvx python-repl-mcp
 
 3. **Multivariate Environmental Ordination**:
 ```
-   "Load environmental variables (soil_chemistry.csv) and species composition data (species_matrix.csv) 
+   "Load environmental variables (`soil_chemistry.csv`) and species composition data (`species_matrix.csv`) 
    from a vegetation survey. Perform detrended correspondence analysis (DCA) to assess gradient length, 
    then apply redundancy analysis (RDA) to relate species composition to environmental variables. 
    Conduct Monte Carlo permutation tests (999 permutations) to assess significance of environmental 
@@ -357,7 +552,7 @@ uvx python-repl-mcp
 
 4. **Spatial Interpolation of Climate Variables**:
 ```
-   "I have point measurements of annual precipitation from 200 weather stations (stations.csv 
+   "I have point measurements of annual precipitation from 200 weather stations (`stations.csv` 
     with lat, lon, precipitation_mm columns). Perform spatial interpolation using multiple methods: 
    inverse distance weighting (IDW), ordinary kriging, and regression-kriging with elevation as a covariate. 
    Compare methods using leave-one-out cross-validation, reporting RMSE and R² for each. 
@@ -366,7 +561,7 @@ uvx python-repl-mcp
 
 5. **Remote Sensing Vegetation Index Processing**:
 ```
-   "Load multispectral satellite imagery bands (red.tif and NIR.tif) using rasterio. 
+   "Load multispectral satellite imagery bands (`red.tif` and `NIR.tif`) using rasterio. 
     Calculate NDVI (Normalized Difference Vegetation Index) for the entire scene, 
     apply cloud masking using the QA band, and perform temporal smoothing using 
     Savitzky-Golay filter to reduce noise. Classify the NDVI image into vegetation 
@@ -409,6 +604,73 @@ Add entries to your `claude_desktop_config.json` file following this template st
   }
 }
 ```
+
+***
+
+## Troubleshooting & Best Practices
+
+**Verification Checklist:**
+After configuring Claude Desktop, verify your setup:
+
+1. **Restart Claude Desktop** completely
+1. **Check the tools icon** (hammer/wrench) in the bottom-left of chat window
+1. **Click tools icon** to see list of available MCP servers
+1. **Test with simple prompt:** "What MCP tools do you have available?"
+
+### Common Issues & Solutions:
+**Issue: Server not appearing in tools list**
+```bash
+# Check Claude Desktop logs
+# macOS:
+tail -f ~/Library/Logs/Claude/mcp*.log
+
+# Windows:
+# Check %APPDATA%\Claude\logs\
+
+# Linux:
+tail -f ~/.config/Claude/logs/mcp*.log
+```
+**Issue: Python module not found**
+```bash
+# Ensure correct Python path
+which python3
+# Use full path in config:
+"command": "/usr/local/bin/python3"
+```
+**Issue: Node/npm command not found**
+```bash
+# Check Node.js installation
+which node
+which npx
+
+# Install Node.js if needed
+# macOS: brew install node
+# Linux: apt install nodejs npm
+```
+**Issue: Permission denied**
+```bash
+# Fix file permissions
+chmod +x /path/to/script.py
+
+# Check directory permissions
+ls -la /path/to/research/data
+```
+**Performance Optimization:**
+
+1. **Load only needed servers:** Comment out unused servers in config
+1. **Use specific paths:** Don't give filesystem access to entire home directory
+1. **Limit database connections:** Use read-only database users when possible
+1. **Monitor resource usage:** MCP servers run as separate processes
+
+**Security Best Practices:**
+
+1. **Never commit credentials to Git**
+1. **Use environment variables** for all API keys
+1. **Restrict filesystem access** to specific research directories
+1. **Use read-only database connections** unless write access is required
+1. **Regularly rotate API tokens**
+
+
 
 ***
 
