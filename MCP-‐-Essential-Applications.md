@@ -18,7 +18,21 @@ Probability of Use: 70%
 
 **Installation:**
 
-`bashnpx -y @modelcontextprotocol/server-sequential-thinking`
+_No installation needed_
+
+**Configuration of Claude Desktop:**
+
+```json
+{
+  "sequential-thinking": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-sequential-thinking"
+    ]
+  }
+}
+```
 
 **Prompt Examples:**
 
@@ -39,7 +53,22 @@ Documentation: MCP documentation
 
 **Installation:**
 
-`bashnpx -y @modelcontextprotocol/server-memory`
+_No installation needed_
+
+**Configuration for Claude Desktop:**
+
+```json
+{
+  "memory": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-memory"
+    ]
+  }
+}
+
+```
 
 **Prompt Examples:**
 
@@ -64,7 +93,25 @@ Probability of Use: 90%
 
 **Installation:**
 
-`bashnpx -y @modelcontextprotocol/server-filesystem /path/to/research/data`
+_No installation needed_
+
+**Configuration for Claude Desktop:**
+
+```json
+{
+  "filesystem": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-filesystem",
+      "/path/to/your/research/data",
+      "/path/to/your/analysis/scripts"
+    ]
+  }
+}
+```
+**Security Note:** Only include directories you want Claude to access.
+ 
 
 **Prompt Examples:**
 
@@ -85,11 +132,11 @@ The Fetch MCP server provides web content fetching and conversion capabilities o
 
 **Installation:**
 
-`uvx mcp-server-fetch`
+_No installation needed_
 
 **Configuration for Claude Desktop:**
 
-```
+```json
 {
   "mcp": {
     "servers": {
