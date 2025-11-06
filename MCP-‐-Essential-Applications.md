@@ -80,9 +80,27 @@ Probability of Use: 90%
 
 The Fetch MCP server provides web content fetching and conversion capabilities optimized for LLM usage ([Apidog](https://apidog.com/blog/top-10-mcp-servers/), [Model Context Protocol](https://modelcontextprotocol.io/examples)).
 
+**Github:** [https://github.com/modelcontextprotocol/servers/tree/main/src/fetch](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch)
+
+
 **Installation:**
 
 `uvx mcp-server-fetch`
+
+**Configuration for Claude Desktop:**
+
+```
+{
+  "mcp": {
+    "servers": {
+      "fetch": {
+        "command": "uvx",
+        "args": ["mcp-server-fetch"]
+      }
+    }
+  }
+}
+```
 
 **Five Interaction Prompts**:
 
@@ -155,8 +173,8 @@ Installation through MCP client configuration
 
 ***
 
-Created: 10/29/2025. C. Lizárraga <br>
-Updated: 10/29/2025. C. Lizárraga 
+Created: 11/05/2025. C. Lizárraga <br>
+Updated: 11/05/2025. C. Lizárraga 
 
  
 
