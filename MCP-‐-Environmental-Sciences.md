@@ -152,7 +152,7 @@ pip install weather-mcp-server --break-system-packages
 
 **Claude Desktop configuration:**
 ```json
-json{
+{
   "weather-nws": {
     "command": "npx",
     "args": ["-y", "weather-mcp-server"]
